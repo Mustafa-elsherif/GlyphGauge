@@ -1,5 +1,7 @@
 # TwinTest • Can a model memorize nonsense?
 
+[Open the executed split experiment](experiment.ipynb)
+
 [Open the lesson](https://mustafa-elsherif.github.io/GlyphGauge/twintest/) · [Watch the 2:06 lesson](https://mustafa-elsherif.github.io/GlyphGauge/twintest/tour.mp4) · [Reproduce the experiment](build.py) · [Explore the recorded splits](../web/twintest/digits.json)
 
 ![The actual pair inspector after swapping half the controls](lesson.jpg)
