@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none'">
+<title>TwinTest | Can a model memorize nonsense?</title>
+<link rel="stylesheet" href="paper.css">
+<header><strong>◩ TwinTest</strong><span>Machine learning field notes &nbsp; / &nbsp; 01</span><a href="../">GlyphGauge ↗</a></header>
+<main>
+<h1>Can a model memorize <em>nonsense?</em></h1>
+<p id="lead">Shuffle the answers. Slip noisy copies of the test images into training. Watch what happens to accuracy.</p>
+<div id="bench">
+<section>
+<div class="line"><b>01 / Change the experiment</b><button id="clean">Fix split ↺</button></div>
+<div class="choices"><button id="shuffle" aria-pressed="true">Shuffled labels</button><button id="true" aria-pressed="false">Real labels</button></div>
+<label for="amount">Test images with a twin in training <output id="percent">0%</output></label>
+<input type="range" min="0" max="200" step="10" value="0" id="amount">
+<div class="line"><small>Clean split</small><small>Every test image</small></div>
+<div class="line"><div><strong id="accuracy"></strong><small>This split</small></div><div><strong id="mean"></strong><small>20-split mean</small></div></div>
+<p id="count" aria-live="polite"></p>
+<div id="dots" aria-label="200 selectable test samples"></div>
+<div class="key"><span>● Correct</span><span>× Wrong</span><span>◉ Own twin</span></div>
+</section>
+<article>
+<div class="line"><b>02 / Trace one decision</b><button id="next">Next pair →</button></div>
+<div class="prints"><figure><canvas width="8" height="8" id="left"></canvas><figcaption>Test image</figcaption><b id="a"></b></figure>
+<figure><canvas width="8" height="8" id="right"></canvas><figcaption>Closest training image</figcaption><b id="b"></b></figure></div>
+<div class="line"><code id="metric"></code><b id="stamp"></b></div>
+<p id="why"></p>
+<button id="find">Find a shared source</button>
+</article>
+</div>
+<details><summary>What stayed fixed? Open the lab notes</summary>
+<p>Each trial uses 700 training images and 200 test images. Each step swaps ten training samples for slightly perturbed copies of test images. Every label keeps the same count. The nearest training image by squared Euclidean distance supplies the prediction.</p>
+<p>In shuffled mode each test answer is random within a block of ten. Its twin inherits that answer. Each unaffected training block has a separate shuffle. This experiment creates leakage on purpose. Split by source before you augment. The groups here are images, not writers.</p>
+<p>Try moving from 0% to 100% with real labels, then repeat with shuffled labels. Why can a high accuracy conceal a broken evaluation?</p>
+</details>
+<footer><a href="https://doi.org/10.24432/C50P49">UCI Optical Digits</a> · Alpaydin &amp; Kaynak · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · perturbed copies for teaching · <a href="https://github.com/Mustafa-elsherif/GlyphGauge/tree/main/twintest">Reproduce ↗</a></footer>
+</main><script type="module" src="lesson.mjs"></script></html>
