@@ -1,3 +1,5 @@
+import {sample,distance} from './measure.mjs'
+let seed=17
 import {sweep,qasm} from './engine.mjs'
 const $=id=>document.getElementById(id), percent=x=>(x*100).toFixed(2)+'%'
 function save(text,name) {
@@ -39,6 +41,17 @@ function render(cases){
   best.prob.map((v,j)=>[v,j]).sort(([a],[b])=>b-a).slice(0,5).forEach(([v,j])=>{
     $('counts').innerHTML+='<div><code>'+j.toString(2).padStart(5,'0')+'</code><strong>'+percent(v)+'</strong><span>'+percent(ref.real[j]**2+ref.imag[j]**2)+'</span></div>'
   })
+  function measure(){
+    const shots=Number($('shots').value)
+    const counts=sample(best.prob,shots,seed)
+    $('gap').textContent='Seed '+seed+' · Total variation distance '+percent(distance(best.prob,counts))
+    $('observations').onclick=()=>save(['basis_index,count,probability,shots,seed,h,t,p,order,steps,initial',
+      ...counts.map((count,j)=>[j,count,best.prob[j],shots,seed,ref.h,ref.t,p,best.order,best.steps,ref.state==='+++++'?'plus':'wall'].join(','))
+    ].join('\n'),'counts.csv')
+  }
+  $('resample').onclick=()=>{seed=(seed+1)>>>0;measure()}
+  $('shots').onchange=measure
+  measure()
   $('export').onclick=()=>save(qasm(ref,best),'spin.qasm')
   $('csv').onclick=()=>save(['initial,h,t,p,steps,order,fidelity,purity',...rows.map(r=>[ref.state==='+++++'?'plus':'wall',ref.h,ref.t,p,r.steps,r.order,r.fidelity,r.purity].join(','))].join('\n'),'sweep.csv')
   $('export').disabled=$('csv').disabled=false

@@ -6,7 +6,11 @@ A teaching experiment about the cost of adding circuit layers. Serve the reposit
 
 Five spins on an open chain evolve under H = −Σ ZᵢZᵢ₊₁ − h Σ Xᵢ in units J = ℏ = 1. Start from |00111⟩ or |+++++⟩ with q0 on the right. Sweep 1–16 equal time steps. The first formula applies X then ZZ. The symmetric version applies half X, ZZ, half X. Each ZZ block costs eight CNOTs before compilation. After each block, independently apply Z with probability p to each spin. Matrix element (x,y) shrinks by (1−2p) raised to their Hamming distance.
 
-Display the pure-target fidelity ⟨ψ|ρ|ψ⟩ against a dense matrix exponential. The interactive winner knows the target and is an oracle. QASM 2 exports the ideal circuit and measurements only. Noise is illustrative, with no calibration, routing overhead, readout errors or finite shots. No model training or hardware execution. The photo shows [IBM System Q by reivax](https://commons.wikimedia.org/wiki/File:IBM_System_Q.jpg), resized and cropped under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The repository MIT license covers code. The local Space Grotesk font carries its own OFL in twintest.
+Display the pure-target fidelity ⟨ψ|ρ|ψ⟩ against a dense matrix exponential. The interactive winner knows the target and is an oracle. QASM 2 exports the ideal circuit and measurements only. Noise is illustrative, with no calibration, routing overhead, readout errors or finite-shot correction to the fidelity. No model training or hardware execution. The photo shows [IBM System Q by reivax](https://commons.wikimedia.org/wiki/File:IBM_System_Q.jpg), resized and cropped under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The repository MIT license covers code. The local Space Grotesk font carries its own OFL in twintest.
+
+## Sampling
+
+The shot experiment draws 64, 1,024 or 8,192 independent preparations in the computational basis using a seeded 32-bit linear congruential generator. The displayed distance is half the absolute difference summed over all 32 probabilities and empirical frequencies. It measures sampling variation around the chosen noisy circuit, separate from fidelity to the exact solution. CSV indices use q0 as the low bit. Change the seed to see repeated runs.
 
 ## Does one depth transfer to another field?
 

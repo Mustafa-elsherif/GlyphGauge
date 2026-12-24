@@ -15,3 +15,14 @@ for(const ref of cases){
   assert(best.fidelity>=Math.max(...ref.benchmark)-1e-10)
 }
 console.log('48 independent fidelity checks passed')
+
+import {sample,distance} from './measure.mjs'
+const p0 = [1,...Array(31).fill(0)]
+assert.equal(sample(p0,1024,42)[0],1024)
+assert.equal(distance(p0,sample(p0,5,42)),0)
+assert.throws(()=>sample(p0,-1,0),RangeError)
+assert.throws(()=>sample(Array(32).fill(.1),1,0),RangeError)
+const flat = Array(32).fill(1/32)
+assert.deepEqual(sample(flat,256,13),sample(flat,256,13))
+assert.equal(sample(flat,8192,13).reduce((x,y)=>x+y),8192)
+assert(distance(flat,sample(flat,8192,13))<.05)

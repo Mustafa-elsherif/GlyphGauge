@@ -28,8 +28,13 @@
 <h2>Most likely measurements</h2>
 <p>Best circuit vs. exact solution · Z basis</p>
 <div id="counts"></div>
+<h2>What would a finite run look like?</h2>
+<p>Draw samples from the best circuit. The gap below measures sampling error across all 32 bit strings.</p>
+<label for="shots">Simulated shots</label><select id="shots"><option>64</option><option selected>1024</option><option>8192</option></select>
+<p id="gap" role="status"></p>
+<button id="resample">Next seed</button> <button id="observations">Save all counts ↓</button>
 </section>
 </main>
-<footer>Classical simulation only. Independent phase flips are illustrative. No hardware runs or measured device errors. <a href="README.md">Methods and limitations</a>
-<p lang="ar" dir="rtl">غيّر احتمال الخطأ وراقب عدد الخطوات اللي بيحقق أعلى تطابق مع الحل الدقيق. كل خطوة فيها ٨ بوابات تحكّم. الصورة لجهاز حقيقي، والتجربة محاكاة على جهازك.</p></footer>
+<footer>Classical simulation only. Independent phase flips are illustrative. No hardware runs or measured device errors. <a href="https://github.com/Mustafa-elsherif/GlyphGauge/blob/main/web/spinlab/README.md">Methods and limitations</a>
+<p>One step uses eight CNOT gates. The header photograph shows the physical installation. This experiment runs entirely on your device.</p></footer>
 </html>
