@@ -1,5 +1,7 @@
 # GlyphGauge
 
+**[TwinTest · investigate data leakage](https://mustafa-elsherif.github.io/GlyphGauge/twintest/)** · [Experimental design and results](twintest/README.md)
+
 [Draw a digit](https://mustafa-elsherif.github.io/GlyphGauge/) · [Model report](web/report.json) · [Training code](train.py) · [Releases](https://github.com/Mustafa-elsherif/GlyphGauge/releases)
 
 How much can a single pixel change a classifier's decision? Draw a digit, inspect the first convolution and erase pixels virtually to measure their effect. The network runs on your device. The training code implements convolution, backpropagation and Adam in NumPy.
