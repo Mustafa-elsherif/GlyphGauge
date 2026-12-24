@@ -1,5 +1,7 @@
 # GlyphGauge
 
+[SpinLedger · study five spins under noise](web/spinlab/README.md) · [Held-out comparison](web/spinlab/heldout.csv)
+
 **[TwinTest · investigate data leakage](https://mustafa-elsherif.github.io/GlyphGauge/twintest/)** · [Experimental design and results](twintest/README.md)
 
 [Draw a digit](https://mustafa-elsherif.github.io/GlyphGauge/) · [Model report](web/report.json) · [Training code](train.py) · [Releases](https://github.com/Mustafa-elsherif/GlyphGauge/releases)
