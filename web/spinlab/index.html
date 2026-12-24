@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>SpinLedger · Quantum dynamics lab</title>
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
+<header>SpinLedger <span>05 / Quantum dynamics</span></header>
+<main>
+<aside>
+<figure><img src="system.jpg" alt="IBM System Q installation with golden wiring and copper plates"><figcaption><a href="https://commons.wikimedia.org/wiki/File:IBM_System_Q.jpg">IBM System Q · reivax</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · cropped for display</figcaption></figure>
+<h1>When does a deeper circuit hurt?</h1>
+<p>Simulate five coupled spins. Each extra step can reduce approximation error and expose the spins to another round of noise.</p>
+<form>
+<label>Initial state<select id="state"><option>00111</option><option>+++++</option></select></label>
+<label>Field h<select id="h"><option>0.4</option><option selected>1</option><option>1.6</option></select></label>
+<label>Time t<select id="t"><option>0.5</option><option>1</option><option selected>1.5</option><option>2.5</option></select></label>
+<label>CNOT limit<select id="limit"><option>16</option><option>32</option><option>64</option><option selected>128</option></select></label>
+<label>Phase flip per spin per step <output id="noise"></output><input type="range" min="0" max="50" value="5" id="p"></label>
+</form>
+</aside>
+<section>
+<div id="answer" role="status">Computing fidelity…</div>
+<h2>Fidelity by step count</h2>
+<p><b>First order</b> &nbsp; <strong>Symmetric split</strong> · Select a step to inspect both.</p>
+<div id="bars"></div>
+<div id="detail"></div>
+<button id="export" disabled>Save best circuit ↓</button> <button id="csv" disabled>Export sweep ↓</button>
+<h2>Most likely measurements</h2>
+<p>Best circuit vs. exact solution · Z basis</p>
+<div id="counts"></div>
+</section>
+</main>
+<footer>Classical simulation only. Independent phase flips are illustrative. No hardware runs or measured device errors. <a href="README.md">Methods and limitations</a>
+<p lang="ar" dir="rtl">غيّر احتمال الخطأ وراقب عدد الخطوات اللي بيحقق أعلى تطابق مع الحل الدقيق. كل خطوة فيها ٨ بوابات تحكّم. الصورة لجهاز حقيقي، والتجربة محاكاة على جهازك.</p></footer>
+</html>

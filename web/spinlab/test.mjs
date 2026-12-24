@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {run,sweep,qasm} from './engine.mjs'
-const cases=JSON.parse(readFileSync('exact.json'))
+const cases=JSON.parse(readFileSync(new URL('exact.json',import.meta.url)))
 assert.equal(cases.length,24)
 for(const ref of cases){
   for(const k of [1,2]){
