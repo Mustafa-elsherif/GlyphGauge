@@ -12,6 +12,8 @@ How much can a single pixel change a classifier's decision? Draw a digit, inspec
 
 ## Results on held-out writers
 
+![Accuracy on unseen writers. Share of digits read correctly.](docs/diagrams/results.webp)
+
 | Method | Accuracy | Macro F1 | Negative log likelihood ↓ |
 | --- | ---: | ---: | ---: |
 | Logistic regression | 94.88% | 0.9490 | 0.1663 |
@@ -22,6 +24,8 @@ How much can a single pixel change a classifier's decision? Draw a digit, inspec
 On clean test images, the fixed 90% confidence threshold accepts **91.26%** of examples. Accuracy on that subset is **99.39%**. The remaining predictions need review. Calibration preserves the rank of the classes. A confident digit prediction can still be wrong on a doodle or an unfamiliar writing style.
 
 ## Engineering
+
+![How it works. 8 × 8 pixels: Digits by writers who are not in the training set. Convolutions: 3×3, eight then twelve channels, written in NumPy. Pooling: 2×2 average, then ten outputs. Temperature: 1.3754, fitted on a fold of its own. Erasure: Each pixel is blanked in turn to see what it was worth.](docs/diagrams/how-it-works.webp)
 
 | Layer | Design |
 | --- | --- |
